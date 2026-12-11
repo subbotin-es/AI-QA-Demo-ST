@@ -76,7 +76,7 @@ const LOCATORS: LocatorRow[] = [
   { section: 'forms', element: 'Register', code: `getByRole('button', { name: 'Register' })`, why: 'role + name', locator: (r) => r.getByRole('button', { name: 'Register' }) },
   { section: 'forms', element: 'Feedback message', code: `locator('#reg-feedback')`, why: 'live region has no role/name; id is the only stable hook', locator: (r) => r.locator('#reg-feedback') },
   ...(['Option 1', 'Option 2', 'Option 3 (Checked)', 'Option 4 (Disabled)'] as const).map((name): LocatorRow => ({
-    section: 'checkboxes', element: name, code: `getByRole('checkbox', { name: '${name}' })`, why: 'role + label text', locator: (r) => r.getByRole('checkbox', { name, exact: true }),
+    section: 'checkboxes', element: name, code: `getByRole('checkbox', { name: '${name}', exact: true })`, why: 'role + label text', locator: (r) => r.getByRole('checkbox', { name, exact: true }),
   })),
   ...(['Yes', 'No', 'Maybe'] as const).map((name): LocatorRow => ({
     section: 'checkboxes', element: `Radio ${name}`, code: `getByRole('radio', { name: '${name}', exact: true })`, why: 'role + label text', locator: (r) => r.getByRole('radio', { name, exact: true }),
