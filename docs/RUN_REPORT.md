@@ -1,4 +1,4 @@
-# Run report — 2026-12-11, 15:04–15:27 (local)
+# Run report — 2026-12-11, 15:04–15:26 (local)
 
 Unattended `/demo-run`. Scope: Phase 0, six P1 sections, and the stretch goal (Async Button States), all on Chromium.
 
@@ -78,8 +78,8 @@ Low findings applied after a "pass": unused `ButtonsSection.click` removed. Form
 | Dynamic Visibility (2 critic rounds) | 15:14 – 15:23 | 9 |
 | Async Button States (stretch) | 15:20 – 15:23 | 3 |
 | Final checks + Allure + brain refresh | 15:23 – 15:25 | 2 |
-| Report | 15:25 – 15:27 | 2 |
-| **Total** | **15:04 – 15:27** | **≈ 23** |
+| Report | 15:25 – 15:26 | 1 |
+| **Total** | **15:04 – 15:26** | **≈ 22** |
 
 Section phases overlap because each critic review ran in the background while the next section was built. The stretch goal started at minute 16, under the 30-minute limit.
 
