@@ -1,0 +1,15 @@
+- heading "Dropdowns" [level=2]
+- text: "Select Country:"
+- combobox "Select Country:":
+  - option "-- Select a country --" [selected]
+  - option "United States"
+  - option "Canada"
+  - option "United Kingdom"
+  - option "Australia"
+  - option "Other"
+- text: "Select Multiple:"
+- listbox "Select Multiple:":
+  - option "Programming"
+  - option "Testing"
+  - option "Design"
+  - option "Marketing"

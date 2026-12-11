@@ -1,0 +1,17 @@
+- heading "Checkboxes & Radio Buttons" [level=2]
+- heading "Checkboxes" [level=3]
+- checkbox "Option 1"
+- text: Option 1
+- checkbox "Option 2"
+- text: Option 2
+- checkbox "Option 3 (Checked)" [checked]
+- text: Option 3 (Checked)
+- checkbox "Option 4 (Disabled)" [disabled]
+- text: Option 4 (Disabled)
+- heading "Radio Buttons" [level=3]
+- radio "Yes"
+- text: "Yes"
+- radio "No" [checked]
+- text: "No"
+- radio "Maybe"
+- text: Maybe

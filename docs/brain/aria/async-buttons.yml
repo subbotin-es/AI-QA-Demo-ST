@@ -1,0 +1,5 @@
+- heading "Async Button States" [level=2]
+- paragraph: "Buttons cycle through: default → loading → success/error. Useful for testing state transitions."
+- button "Submit Order"
+- button "Delete Record"
+- button "Reset All"

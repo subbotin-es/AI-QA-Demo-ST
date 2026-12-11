@@ -1,0 +1,6 @@
+- heading "Buttons" [level=2]
+- button "Primary Button"
+- button "Secondary Button"
+- button "Success Button"
+- button "Danger Button"
+- button "Disabled Button" [disabled]

@@ -1,0 +1,14 @@
+- heading "Forms" [level=2]
+- group "Registration Form":
+  - text: "Registration Form Full Name:"
+  - textbox "Full Name:" [required]:
+    - /placeholder: Full Name
+  - text: "Email:"
+  - textbox "Email:" [required]:
+    - /placeholder: Email
+  - text: "Age:"
+  - spinbutton "Age:"
+  - text: "Phone:"
+  - textbox "Phone:":
+    - /placeholder: Phone (+34...)
+  - button "Register"

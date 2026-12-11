@@ -1,0 +1,10 @@
+- heading "Alerts & Modals" [level=2]
+- strong: Success!
+- text: This is a success alert message.
+- strong: Warning!
+- text: This is a warning alert message.
+- strong: Error!
+- text: This is an error alert message.
+- strong: Info!
+- text: This is an informational alert message.
+- button "Open Modal"
