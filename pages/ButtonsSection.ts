@@ -23,5 +23,4 @@ export class ButtonsSection {
   button(name: ButtonName): Locator {
     return this.root.getByRole('button', { name });
   }
-
 }

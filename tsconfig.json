@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["tests/**/*", "pages/**/*", "fixtures/**/*", "helpers/**/*", "tools/**/*", "*.ts"]
+  "include": ["tests/**/*", "data/**/*", "pages/**/*", "fixtures/**/*", "helpers/**/*", "tools/**/*", "*.ts"]
 }
