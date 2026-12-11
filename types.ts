@@ -6,7 +6,7 @@ export type SectionAnchor =
   | 'iframes' | 'drag-drop';
 
 export type AsyncAction = 'Submit Order' | 'Delete Record' | 'Reset All';
-export type AsyncButtonState = 'default' | 'loading' | 'success' | 'error';
+export type AsyncButtonState = 'idle' | 'loading' | 'success' | 'error'; // data-state values in docs/brain/BEHAVIOUR.md
 
 export interface RegistrationForm {
   fullName: string;
