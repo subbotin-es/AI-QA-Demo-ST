@@ -1,0 +1,44 @@
+{
+  "name": "ai-qa-demo-st",
+  "version": "1.0.0",
+  "description": "QA Lab — Playwright + TypeScript + Allure",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "brain": "playwright test -c tools/brain.config.ts",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:chromium": "playwright test --project=chromium",
+    "test:repeat": "playwright test --project=chromium --repeat-each=3",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "allure:generate": "allure generate ./allure-results",
+    "check": "npm run typecheck && npm run lint && npm run test:chromium"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/subbotin-es/AI-QA-Demo-ST.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/subbotin-es/AI-QA-Demo-ST/issues"
+  },
+  "homepage": "https://github.com/subbotin-es/AI-QA-Demo-ST#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "allure": "^3.34.1",
+    "allure-js-commons": "^3.16.0",
+    "allure-playwright": "^3.16.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-playwright": "^2.12.2",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.75.0"
+  },
+  "private": true
+}
