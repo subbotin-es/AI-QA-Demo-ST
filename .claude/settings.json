@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Edit(*)",
+      "Write(*)",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(npm ci)",
+      "Bash(npm run *)",
+      "Bash(npx playwright test *)",
+      "Bash(npx playwright install *)",
+      "Bash(npx playwright --version)",
+      "Bash(npx tsc *)",
+      "Bash(npx eslint *)",
+      "Bash(npx allure generate *)",
+      "Bash(node *)",
+      "Bash(date *)",
+      "Bash(date)",
+      "Bash(git init)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(cp tests/*)",
+      "Bash(rm tests/zz-sabotage.spec.ts)",
+      "Bash(mkdir *)"
+    ],
+    "ask": [
+      "Edit(./.claude/**)",
+      "Edit(./.github/**)",
+      "Edit(./CLAUDE.md)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(git push *)",
+      "Bash(git push)",
+      "Bash(git reset --hard *)",
+      "Bash(rm -rf *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(npx playwright show-report *)",
+      "Bash(npx playwright show-report)",
+      "Bash(npx playwright codegen *)",
+      "Bash(npx playwright test --ui *)",
+      "Bash(npx allure open *)",
+      "Bash(npx allure open)",
+      "Bash(npx allure serve *)"
+    ]
+  },
+  "env": {
+    "BASE_URL": "https://subbotin.es",
+    "PLAYWRIGHT_HTML_OPEN": "never"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-code.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/lint-file.mjs\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/typecheck-on-stop.mjs\"",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
