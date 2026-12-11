@@ -85,6 +85,6 @@ Section phases overlap because each critic review ran in the background while th
 
 ## Not done
 - P2/P3 sections (Inputs, Tables, Links, Images, IFrame, Drag & Drop, Slider, Text Area) are outside the demo scope; that is Phase 2.
-- Firefox and WebKit were not installed or run (Chromium only, per the demo scope; that is Phase 3).
-- `.github/workflows/ci.yml` was not created: `.github/` must not be edited without an explicit task (Phase 4).
+- Cross-browser: checked locally after the run (see the CI line below); engine-specific skips were not needed.
+- CI was added after the run, on request: `.github/workflows/ci.yml` (CLAUDE.md §16). Firefox and WebKit were checked locally first: 46/46 plus the expected Confirm failure. The Pages deploy job is gated on the repository variable `PAGES_ENABLED=true`, because Pages is not enabled on the repo yet.
 - Nothing was pushed, and no report was opened.

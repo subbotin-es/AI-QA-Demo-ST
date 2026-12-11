@@ -1,0 +1,48 @@
+name: QA Lab — Playwright + Allure
+
+on:
+  push: { branches: [main] }
+  pull_request: { branches: [main] }
+  schedule: [{ cron: '0 8 * * 1' }]   # Monday 08:00 UTC regression
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: { group: pages, cancel-in-progress: false }
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npx playwright install --with-deps
+      - run: npx playwright test
+        env: { BASE_URL: https://subbotin.es }
+      - if: always()
+        run: npm run allure:generate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-report, path: playwright-report/, retention-days: 14 }
+      - if: always() && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with: { path: allure-report }
+
+  # Runs only once Pages is enabled (Settings → Pages → Source: GitHub Actions)
+  # and the repository variable PAGES_ENABLED is set to "true".
+  deploy:
+    if: always() && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+    needs: test
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deployment.outputs.page_url }}' }
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
