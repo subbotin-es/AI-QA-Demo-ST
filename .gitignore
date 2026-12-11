@@ -8,3 +8,4 @@ allure-report/
 CLAUDE.local.md
 tests/zz-sabotage.spec.ts
 .DS_Store
+test-results-*/
